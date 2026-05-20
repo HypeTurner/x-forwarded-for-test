@@ -22,7 +22,7 @@ git clone https://github.com/Hype_Turner/x-forwarded-for-test.git
 cd x-forwarded-for-test
 ```
 
-#Запуск
+# Запуск
 ```bash
 docker-compose up -d --build
 ```
@@ -33,7 +33,7 @@ chmod +x test_protocol.sh
 ./test_protocol.sh
 ```
 
-##Ручное тестирование
+## Ручное тестирование
 
 # Прямой запрос
 ```bash
@@ -45,15 +45,16 @@ curl http://localhost:8081/
 curl -H "X-Forwarded-For: 1.2.3.4" http://localhost:8083/
 ```
 
-##Как работает решение
+## Как работает решение
 
 - В каждом nginx используется `geo` + `map` для определения доверенных прокси.
 - Доверенные IP - контейнеры внутри Docker-сети.
 - При запросе от пользователя (недоверенный IP) - заголовок сбрасывается.
 - При запросе от другого nginx - IP добавляется в цепочку.
 
-##Структура
+## Структура
 
+```text
 x-forwarded-for-test/
 ├── docker-compose.yml
 ├── app.py
@@ -61,3 +62,4 @@ x-forwarded-for-test/
 ├── nginx1/nginx.conf
 ├── nginx2/nginx.conf
 └── nginx3/nginx.conf
+```
