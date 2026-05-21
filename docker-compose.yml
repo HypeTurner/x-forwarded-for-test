@@ -31,8 +31,6 @@ services:
       - internal
     depends_on:
       - app
-      - nginx1
-      - nginx3
     restart: unless-stopped
 
   nginx3:
